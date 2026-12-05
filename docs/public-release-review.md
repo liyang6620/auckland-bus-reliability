@@ -112,3 +112,22 @@ ignored local data and private configuration. Total: **793 files,
 PM and owner must both explicitly approve Stage B. Until then, do not create
 a public repository, push a branch, update the website footer, or run a
 CloudFront invalidation.
+
+## Stage B completion (2026-12-05)
+
+PM and owner approved Stage B. The reviewed snapshot was published as the
+repository's `main` branch; the complete local history remains on
+`private-history`. The remote has one branch, zero tags and no shared commits
+with the private history. The default branch has six commits, matching local
+`main`. GitHub renders the README and Mermaid diagram, and the final CI run
+passed both jobs. No Actions secret, AWS credential or OIDC role was added.
+
+The site footer now links to the public project repository. The existing
+homepage was backed up before upload, and the only HTML difference was this
+link. Only `index.html` was uploaded; no object was deleted. The `/index.html`
+and `/` invalidation completed. The live homepage returned HTTP 200, sent
+gzip for an HTML GET, showed the project link and retained the 59.1% bus
+punctuality figure. Both viewport checks observed no 4xx/5xx responses.
+
+Live footer screenshots: [1280 px](evidence/public-footer-live-desktop.png)
+and [375 px](evidence/public-footer-live-mobile.png).
