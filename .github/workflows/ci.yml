@@ -48,7 +48,7 @@ jobs:
         run: |
           python scripts/generate_local_fixture.py
           mkdir -p "$AKLBUS_DATA_ROOT/cache/ivy"
-          chmod a+rwx "$AKLBUS_DATA_ROOT/cache/ivy"
+          chmod -R a+rwX "$AKLBUS_DATA_ROOT"
       - name: Run Spark/Delta availableNow target
         env:
           AKLBUS_DATA_ROOT: ${{ runner.temp }}/akl-bus-reliability
