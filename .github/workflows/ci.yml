@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: python -m pip install --disable-pip-version-check -e '.[dev]'
+      - run: python -m pip install --disable-pip-version-check -e '.[dev,spark]'
       - run: python -m ruff check src scripts pipelines tests
       - run: python scripts/check_core_boundaries.py
       - run: python scripts/check_sensitive_literals.py
@@ -45,7 +45,10 @@ jobs:
       - name: Create offline fixture
         env:
           AKLBUS_DATA_ROOT: ${{ runner.temp }}/akl-bus-reliability
-        run: python scripts/generate_local_fixture.py
+        run: |
+          python scripts/generate_local_fixture.py
+          mkdir -p "$AKLBUS_DATA_ROOT/cache/ivy"
+          chmod a+rwx "$AKLBUS_DATA_ROOT/cache/ivy"
       - name: Run Spark/Delta availableNow target
         env:
           AKLBUS_DATA_ROOT: ${{ runner.temp }}/akl-bus-reliability
@@ -59,7 +62,7 @@ jobs:
           AKLBUS_DATA_ROOT: ${{ runner.temp }}/akl-bus-reliability
         run: |
           docker compose up -d web
-          curl --fail --retry 10 --retry-delay 1 http://127.0.0.1:8081/data/metrics.json
+          curl --fail --retry 10 --retry-delay 1 http://127.0.0.1:8081/data/summary.json
       - if: always()
         run: docker compose down --volumes --remove-orphans
 
