@@ -38,7 +38,7 @@ def test_footer_author_and_existing_attributions() -> None:
     footer = FooterParser()
     footer.feed(Path("site/index.html").read_text(encoding="utf-8"))
     assert footer.lines[0] == "Made by Yang Li · GitHub"
-    assert "https://github.com/liyang6620" in footer.links
+    assert "https://github.com/liyang6620/auckland-bus-reliability" in footer.links
     assert "Contains data sourced from Auckland Transport" in footer.lines[1]
     assert "CC BY 4.0" in footer.lines[1]
     assert footer.lines[2].startswith(

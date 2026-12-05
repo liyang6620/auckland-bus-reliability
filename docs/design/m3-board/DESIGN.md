@@ -140,7 +140,7 @@ LED 辉光：
 
 **页脚（12-04 owner 同意加署名）**
 
-- 第一行是作者署名：`Made by Yang Li · <a href="https://github.com/liyang6620">GitHub</a>`，正文色，链接沿用全站链接样式。
+- 第一行是作者署名：`Made by Yang Li · <a href="https://github.com/liyang6620/auckland-bus-reliability">GitHub</a>`，正文色，链接沿用全站链接样式。
 - 署名下面保留原有两行：AT 数据来源（CC BY 4.0）和非附属声明 + OSM 署名，文字不改。
 - 不放邮箱、电话或其他联系方式。
 - Project B 代码仓库公开后，“GitHub” 改为指向该仓库。
