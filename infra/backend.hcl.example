@@ -1,0 +1,6 @@
+# Copy to ignored backend.hcl only after the dedicated bootstrap bucket exists.
+bucket       = "REPLACE_WITH_PROJECT_B_STATE_BUCKET"
+key          = "project-b/terraform.tfstate"
+region       = "us-east-2"
+use_lockfile = true
+encrypt      = true

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M3 wireframe — home</title><link rel="stylesheet" href="m3-wireframe.css">
+</head>
+<body>
+  <header><div class="inner"><div class="brand">Auckland Bus Reliability <span class="tag">INDEPENDENT STUDY</span></div>
+    <nav aria-label="Primary"><a href="#">Overview</a><a href="#">Routes</a><a href="#">Stops</a><a href="#">Map</a><a href="#">How it works</a></nav></div></header>
+  <main>
+    <div class="eyebrow">Measurement week · 20–27 Nov 2026</div>
+    <h1>What did we observe at Auckland bus stops?</h1>
+    <p class="lead">A seven-day look at arrival delays and gaps between buses, based on confirmed arrivals. The data covers only part of the scheduled network.</p>
+    <div class="grid">
+      <div class="card"><span class="tag">COLLECTION</span><strong>98.9%</strong><small>Raw snapshots received compared with the planned one-minute collection schedule (9,972 / 10,080).</small></div>
+      <div class="card"><span class="tag">COVERAGE</span><strong>37.7%</strong><small>Scheduled stop visits we could confirm as observed arrivals (1,125,142 / 2,981,904).</small></div>
+      <div class="card"><span class="tag">ON TIME</span><strong>59.9%</strong><small>Confirmed arrivals from 1 minute early to 5 minutes late (674,324 / 1,125,142).</small></div>
+      <div class="card"><span class="tag">CAUTION</span><strong>76.2%</strong><small>Route/stop/time groups lack enough evidence; their delay and gap values are hidden (36,346 / 47,728).</small></div>
+    </div>
+    <div class="note"><strong>Read these as observed arrivals, not every bus.</strong> The source does not confirm every stop visit, so the measured subset can be biased. “On time” is this project's definition, not Auckland Transport's official measure.</div>
+    <section class="panel"><h2>Find a route or stop</h2><p class="muted">Search by route number or name, stop name, or platform.</p>
+      <div class="search"><input aria-label="Route or stop search" placeholder="Try 101, Moa Road, or a platform number"><button>Search</button></div></section>
+    <div class="split">
+      <section class="panel"><h2>On-time arrivals by time of day</h2><p class="muted">Same −1 to +5 minute definition; counts are confirmed arrivals.</p>
+        <div class="bars"><div class="bar"><span>AM peak</span><span class="track"><span class="fill" style="width:59.2%"></span></span><b>59.2%</b></div>
+          <div class="bar"><span>Interpeak</span><span class="track"><span class="fill" style="width:62.8%"></span></span><b>62.8%</b></div>
+          <div class="bar"><span>PM peak</span><span class="track"><span class="fill" style="width:54.5%"></span></span><b>54.5%</b></div>
+          <div class="bar"><span>Evening/night</span><span class="track"><span class="fill" style="width:63.1%"></span></span><b>63.1%</b></div></div>
+      </section>
+      <section class="panel"><h2>Typical observed delay and gap</h2><p><strong>+17 seconds</strong> median event delay across 1,125,142 confirmed arrivals.</p>
+        <p><strong>26 minutes</strong> median of visible route/stop groups' median headways; 7,260 groups have a valid gap.</p>
+        <div class="placeholder">Daily coverage + collection chart, with text table fallback</div></section>
+    </div>
+  </main>
+  <footer><div class="inner">Contains data sourced from Auckland Transport, licensed under CC BY 4.0. Calculations are independent adaptations.<br>Independent project, not affiliated with Auckland Transport.</div></footer>
+</body></html>

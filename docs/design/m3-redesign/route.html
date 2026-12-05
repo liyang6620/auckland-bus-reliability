@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NX1 — Auckland Bus Reliability</title>
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="page">
+    <a class="wordmark" href="index.html">Auckland Bus Reliability<span>one observed week</span></a>
+    <nav aria-label="Main">
+      <a href="index.html">The week</a>
+      <a href="route.html" aria-current="page">Routes &amp; stops</a>
+      <a href="#">Map</a>
+      <a href="#">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <p class="crumbs"><a href="#">Routes &amp; stops</a> / Route</p>
+  <div class="route-head">
+    <span class="route-no"></span>
+    <span class="route-ends"></span>
+  </div>
+  <p class="route-meta"></p>
+
+  <div class="tabs dir-tabs" role="group" aria-label="Direction"></div>
+  <div class="tabs period-tabs" role="group" aria-label="Time of day"></div>
+
+  <figure>
+    <p class="fig-title">Delay at each stop, by time of day</p>
+    <p class="fig-sub">Dot: median of confirmed arrivals. Line: out to the 90th percentile. Shaded: on time (1 min early to 5 min late). A stop is shown only with at least 2 confirmed arrivals and half of scheduled visits confirmed.</p>
+    <div class="key">
+      <span><i class="dot" style="background:var(--dot-early)"></i>Median more than 1 min early</span>
+      <span><i class="dot" style="background:var(--dot-ontime)"></i>On time</span>
+      <span><i class="dot" style="background:var(--dot-late)"></i>More than 5 min late</span>
+    </div>
+    <div class="ld" style="margin-top:1rem"></div>
+    <details class="table-view"><summary>Show the numbers</summary><div class="table-scroll"><table class="route-table"></table></div></details>
+  </figure>
+
+  <section class="notes" aria-label="Notes">
+    <strong>Notes</strong>
+    <ol>
+      <li>Stop order follows a representative timetabled trip for this direction. Some trips start or end at other stops.</li>
+      <li>The feed rarely gives an arrival time at the first stop of a trip, so first stops are almost never confirmed.</li>
+      <li>Gap between buses is the median interval between confirmed arrivals at the same stop on the same day, in the table view.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="page">
+    <p>Contains data sourced from Auckland Transport, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Calculations and visualisations are independent adaptations.</p>
+    <p>Independent project, not affiliated with Auckland Transport. Map data © OpenStreetMap contributors.</p>
+  </div>
+</footer>
+<div class="tip" role="tooltip"></div>
+<script src="mock-data.js"></script>
+<script src="mock.js"></script>
+<script>renderRoute();</script>
+</body>
+</html>

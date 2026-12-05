@@ -1,0 +1,60 @@
+resources:
+  pipelines:
+    silver_quality:
+      name: akl-bus-reliability-silver-quality
+      catalog: workspace
+      target: akl_bus_silver
+      serverless: true
+      libraries:
+        - file:
+            path: ../pipelines/quality_pipeline.py
+  jobs:
+    available_now:
+      name: akl-bus-reliability-available-now
+      description: "Daily compact events: bronze -> silver -> quality -> gold -> export."
+      timeout_seconds: 900
+      parameters:
+        - name: gold_window_mode
+          default: rolling
+      schedule:
+        quartz_cron_expression: "0 20 0 * * ?"
+        timezone_id: UTC
+        pause_status: PAUSED
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: volume_to_bronze
+          spark_python_task:
+            python_file: ../pipelines/events_bronze_available_now.py
+            parameters: ["--max-event-files-per-run", "26"]
+          environment_key: default
+        - task_key: build_silver_stage
+          depends_on:
+            - task_key: volume_to_bronze
+          spark_python_task:
+            python_file: ../pipelines/silver_from_events.py
+          environment_key: default
+        - task_key: validate_silver
+          depends_on:
+            - task_key: build_silver_stage
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.silver_quality.id}
+            full_refresh: false
+        - task_key: build_gold
+          depends_on:
+            - task_key: validate_silver
+          spark_python_task:
+            python_file: ../pipelines/gold_window_job.py
+            parameters: ["--window-mode", "{{job.parameters.gold_window_mode}}"]
+          environment_key: default
+        - task_key: publish
+          depends_on:
+            - task_key: build_gold
+          spark_python_task:
+            python_file: ../pipelines/publish_ready.py
+          environment_key: default
+      environments:
+        - environment_key: default
+          spec:
+            client: "2"
+            dependencies:
+              - ../dist/*.whl

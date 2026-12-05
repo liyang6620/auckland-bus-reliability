@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aklbus"
+version = "0.1.0"
+description = "Auckland bus reliability shared processing core"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "apscheduler==3.11.0",
+  "gtfs-realtime-bindings==1.0.0",
+  "protobuf==5.29.5",
+  "requests==2.32.5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build==1.3.0",
+  "pytest==8.4.2",
+  "pytest-cov==7.0.0",
+  "ruff==0.14.5",
+]
+
+spark = [
+  "delta-spark==3.3.2",
+  "pyspark==3.5.3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aklbus"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+

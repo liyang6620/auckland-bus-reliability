@@ -1,0 +1,98 @@
+name: akl-bus-reliability
+
+services:
+  event-pipeline:
+    profiles: ["stage2-local"]
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    command:
+      - /opt/spark/bin/spark-submit
+      - --driver-memory
+      - 1792m
+      - --packages
+      - io.delta:delta-spark_2.12:3.3.2
+      - /workspace/scripts/local_events_available_now.py
+    environment:
+      AKLBUS_ENV: local
+      PYSPARK_PYTHON: python3
+    volumes:
+      - type: bind
+        source: ${AKLBUS_DATA_ROOT:-D:/akl-bus-reliability}
+        target: /data
+      - type: bind
+        source: ${AKLBUS_DATA_ROOT:-D:/akl-bus-reliability}/cache/ivy
+        target: /home/spark/.ivy2
+    mem_limit: 2304m
+    cpus: 2.0
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    command:
+      - /opt/spark/bin/spark-submit
+      - --driver-memory
+      - 1792m
+      - --packages
+      - io.delta:delta-spark_2.12:3.3.2
+      - /workspace/scripts/local_available_now.py
+    environment:
+      AKLBUS_ENV: local
+      PYSPARK_PYTHON: python3
+    volumes:
+      - type: bind
+        source: ${AKLBUS_DATA_ROOT:-D:/akl-bus-reliability}
+        target: /data
+      - type: bind
+        source: ${AKLBUS_DATA_ROOT:-D:/akl-bus-reliability}/cache/ivy
+        target: /home/spark/.ivy2
+    mem_limit: 2304m
+    cpus: 2.0
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+
+  web:
+    image: nginx:1.27.3-alpine
+    ports:
+      - "127.0.0.1:${AKLBUS_WEB_PORT:-8081}:80"
+    volumes:
+      - type: bind
+        source: ./docker/nginx/default.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+      - type: bind
+        source: ./site
+        target: /usr/share/nginx/html
+        read_only: true
+    mem_limit: 64m
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+
+  collector:
+    profiles: ["watched-collector"]
+    build:
+      context: .
+      dockerfile: docker/collector/Dockerfile
+    env_file:
+      - .env
+    environment:
+      AKLBUS_ENV: local
+      AKLBUS_WATCHED: "1"
+      AKLBUS_RUN_MINUTES: ${AKLBUS_RUN_MINUTES:-60}
+      AKLBUS_DATA_ROOT: /data
+    volumes:
+      - type: bind
+        source: ${AKLBUS_DATA_ROOT:-D:/akl-bus-reliability}
+        target: /data
+    mem_limit: 192m
+    cpus: 0.5
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+

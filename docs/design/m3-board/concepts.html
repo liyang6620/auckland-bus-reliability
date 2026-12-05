@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project B — three visual concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@700;900&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Archivo+Narrow:wght@500;700&family=Archivo:wght@400;600;800;900&family=Anton&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; }
+  .jump { position: fixed; z-index: 99; right: 14px; top: 14px; background: #fff; color: #191919; border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.18); font: 13px/1.35 system-ui, "Segoe UI", sans-serif; padding: 8px 10px; }
+  .jump strong { display: block; margin-bottom: 4px; }
+  .jump a { display: block; color: #1757ac; padding: 2px 0; }
+  .concept-label { font: 600 13px/1 system-ui, "Segoe UI", sans-serif; letter-spacing: .02em; padding: 10px 16px; background: #eee; color: #333; border-top: 4px solid #999; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+  @media (max-width: 760px) { .wrap { width: calc(100% - 32px); } .jump { top: auto; bottom: 10px; left: 10px; right: 10px; display: flex; gap: 12px; flex-wrap: wrap; } .jump strong { width: 100%; margin: 0; } }
+
+  /* ───────── Concept 1 · Night departure board ───────── */
+  .c1 { --bg: #0B0F14; --panel: #121922; --line: #1F2934; --text: #E8EDF2; --text-2: #93A0AD; --led: #FFB000; --led-dim: #4A3A12;
+        --early: #4C9AFF; --ontime: #5E6B78; --late: #FF6B5E;
+        background: var(--bg); color: var(--text); font: 17px/1.55 Barlow, system-ui, sans-serif; padding-bottom: 72px; }
+  .c1 .mast { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .c1 .brand { font: 700 1.25rem/1 "Barlow Condensed", sans-serif; letter-spacing: .01em; }
+  .c1 .brand b { color: var(--led); font-family: Doto, monospace; font-weight: 900; margin-right: .5rem; }
+  .c1 nav { display: flex; gap: 1.6rem; font: 500 1rem "Barlow Condensed", sans-serif; }
+  .c1 nav a { color: var(--text-2); text-decoration: none; }
+  .c1 nav a.on { color: var(--text); box-shadow: inset 0 -3px 0 var(--led); padding-bottom: 6px; }
+  .c1 .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding: 56px 0 40px; }
+  .c1 .kicker { color: var(--text-2); font: 500 1rem "Barlow Condensed", sans-serif; letter-spacing: .03em; }
+  .c1 .led-big { font: 900 clamp(5rem, 13vw, 9.5rem)/0.95 Doto, monospace; color: var(--led); text-shadow: 0 0 18px rgba(255,176,0,.35); letter-spacing: .02em; margin: 10px 0 6px; }
+  .c1 h1 { font: 600 clamp(1.7rem, 3vw, 2.3rem)/1.15 "Barlow Condensed", sans-serif; margin: 0 0 14px; }
+  .c1 .dek { color: var(--text-2); max-width: 34rem; }
+  .c1 .board { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .c1 .board-head, .c1 .board-row { display: grid; grid-template-columns: 4.2rem 1fr 5.4rem; gap: 12px; align-items: center; padding: 10px 16px; }
+  .c1 .board-head { font: 600 .78rem "Barlow Condensed", sans-serif; letter-spacing: .08em; color: var(--text-2); background: #0E141B; border-bottom: 1px solid var(--line); }
+  .c1 .board-row { border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .c1 .board-row:last-child { border-bottom: 0; }
+  .c1 .code { font: 900 1.35rem/1 Doto, monospace; color: var(--led); }
+  .c1 .pct { font: 900 1.35rem/1 Doto, monospace; text-align: right; color: var(--text); }
+  .c1 .pct.low { color: var(--late); }
+  .c1 .to { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c1 .to small { display: block; color: var(--text-2); font-size: .78rem; }
+  .c1 .sec { padding-top: 36px; }
+  .c1 h2 { font: 600 1.6rem/1.2 "Barlow Condensed", sans-serif; margin: 0 0 6px; }
+  .c1 .sub { color: var(--text-2); font-size: .92rem; margin: 0 0 18px; }
+  .c1 .dist { display: flex; gap: 3px; height: 42px; }
+  .c1 .dist span { display: block; }
+  .c1 .dist-lab { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .c1 .dist-lab div b { display: block; font: 900 2rem/1 Doto, monospace; }
+  .c1 .periods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .c1 .period { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .c1 .period b { display: block; font: 900 2.2rem/1 Doto, monospace; color: var(--led); margin: 6px 0; }
+  .c1 .period.worst b { color: var(--late); }
+  .c1 .period small { color: var(--text-2); }
+  @media (max-width: 760px) { .c1 .hero { grid-template-columns: 1fr; padding-top: 28px; } .c1 nav { gap: .9rem; } .c1 .periods { grid-template-columns: 1fr 1fr; } }
+
+  /* ───────── Concept 2 · Yellow road sign + route line ───────── */
+  .c2 { --sign: #FFCC00; --ink: #111111; --ink-2: #4A4A4A; --paper: #FFFFFF; --rule: #E5E5E5;
+        --early: #2370cd; --ontime: #7d7d7d; --late: #d23a33;
+        background: var(--paper); color: var(--ink); font: 17px/1.55 Archivo, system-ui, sans-serif; padding-bottom: 72px; }
+  .c2 .mast { background: var(--ink); color: #fff; }
+  .c2 .mast .wrap { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; }
+  .c2 .brand { font: 800 1.15rem/1 Archivo, sans-serif; letter-spacing: -.01em; display: flex; align-items: center; gap: 10px; }
+  .c2 .brand i { width: 26px; height: 26px; border-radius: 50%; background: var(--sign); display: inline-block; box-shadow: inset 0 0 0 5px var(--ink), 0 0 0 2px var(--sign); }
+  .c2 nav { display: flex; gap: 1.4rem; font: 600 .95rem Archivo, sans-serif; }
+  .c2 nav a { color: #fff; text-decoration: none; opacity: .8; }
+  .c2 nav a.on { opacity: 1; box-shadow: inset 0 -3px 0 var(--sign); padding-bottom: 5px; }
+  .c2 .hero { background: var(--sign); }
+  .c2 .hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; padding: 56px 0 52px; align-items: end; }
+  .c2 h1 { font: 700 clamp(2.4rem, 5.6vw, 4.6rem)/0.98 "Archivo Narrow", sans-serif; letter-spacing: -.02em; margin: 0 0 18px; text-transform: none; }
+  .c2 .dek { font-size: 1.1rem; max-width: 36rem; margin: 0; }
+  .c2 .bignum { background: var(--ink); color: var(--sign); border-radius: 50%; aspect-ratio: 1; width: min(300px, 100%); display: grid; place-content: center; text-align: center; justify-self: end; }
+  .c2 .bignum b { font: 900 clamp(3.4rem, 6vw, 5rem)/1 Archivo, sans-serif; letter-spacing: -.03em; }
+  .c2 .bignum span { color: #fff; font-weight: 600; font-size: .95rem; }
+  .c2 .route { position: relative; padding-left: 64px; }
+  .c2 .route::before { content: ""; position: absolute; left: 20px; top: 0; bottom: 0; width: 10px; background: var(--ink); }
+  .c2 .stop { position: relative; padding: 44px 0 8px; }
+  .c2 .stop::before { content: ""; position: absolute; left: -56px; top: 46px; width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 7px solid var(--ink); }
+  .c2 .stop .no { font: 800 .9rem Archivo, sans-serif; color: var(--ink-2); }
+  .c2 h2 { font: 700 clamp(1.6rem, 3vw, 2.2rem)/1.08 "Archivo Narrow", sans-serif; margin: 2px 0 8px; letter-spacing: -.01em; }
+  .c2 .sub { color: var(--ink-2); margin: 0 0 18px; max-width: 40rem; }
+  .c2 .dist { display: flex; gap: 3px; height: 46px; }
+  .c2 .dist span { display: block; }
+  .c2 .dist-lab { display: flex; justify-content: space-between; margin-bottom: 8px; font-weight: 600; }
+  .c2 .dist-lab b { display: block; font: 900 2rem/1 Archivo, sans-serif; letter-spacing: -.02em; }
+  .c2 .rank { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .c2 .rank td { padding: 10px 10px 10px 0; border-bottom: 2px solid var(--rule); }
+  .c2 .bullet { display: inline-grid; place-content: center; min-width: 46px; height: 46px; padding: 0 8px; border-radius: 23px; background: var(--sign); font: 900 1rem Archivo, sans-serif; border: 3px solid var(--ink); }
+  .c2 .rank .p { font: 800 1.35rem Archivo, sans-serif; text-align: right; white-space: nowrap; }
+  .c2 .rank .p.low { color: var(--late); }
+  .c2 .rank small { color: var(--ink-2); }
+  @media (max-width: 760px) { .c2 .hero .wrap { grid-template-columns: 1fr; } .c2 .bignum { justify-self: start; width: 220px; } .c2 nav { gap: .8rem; font-size: .85rem; } .c2 .route { padding-left: 46px; } .c2 .route::before { left: 12px; width: 8px; } .c2 .stop::before { left: -44px; width: 22px; height: 22px; border-width: 6px; } }
+
+  /* ───────── Concept 3 · Two-ink print ───────── */
+  .c3 { --blue: #0078BF; --orange: #FF6C2F; --black: #1A1A1A; --paper: #FFFFFF; --ink-2: #4D4D4D;
+        background: var(--paper); color: var(--black); font: 17px/1.55 "Work Sans", system-ui, sans-serif; padding-bottom: 80px; overflow: hidden; }
+  .c3 .mast .wrap { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 3px solid var(--black); }
+  .c3 .brand { font: 400 1.5rem/1 Anton, sans-serif; letter-spacing: .01em; }
+  .c3 .brand span { color: var(--orange); }
+  .c3 nav { display: flex; gap: 1.4rem; font: 600 .95rem "Work Sans", sans-serif; }
+  .c3 nav a { color: var(--black); text-decoration: none; }
+  .c3 nav a.on { background: var(--orange); color: var(--black); padding: 2px 6px; }
+  .c3 .hero { position: relative; padding: 48px 0 30px; }
+  .c3 .halftone { position: absolute; right: -60px; top: 20px; width: 520px; height: 520px; border-radius: 50%; background-image: radial-gradient(var(--blue) 30%, transparent 32%); background-size: 12px 12px; opacity: .9; mix-blend-mode: multiply; }
+  .c3 .halftone.o { right: 120px; top: 170px; width: 360px; height: 360px; background-image: radial-gradient(var(--orange) 34%, transparent 36%); background-size: 10px 10px; }
+  .c3 .stack { position: relative; font: 400 clamp(3.4rem, 9.5vw, 8.2rem)/0.9 Anton, sans-serif; text-transform: uppercase; letter-spacing: .005em; margin: 0; }
+  .c3 .stack .b { color: var(--blue); mix-blend-mode: multiply; }
+  .c3 .stack .o { color: var(--orange); mix-blend-mode: multiply; }
+  .c3 .lede { position: relative; max-width: 36rem; font-size: 1.15rem; margin: 26px 0 0; background: rgba(255,255,255,.88); padding: 6px 0; }
+  .c3 .lede b { background: var(--orange); padding: 0 4px; }
+  .c3 h2 { font: 400 clamp(2rem, 4vw, 3rem)/1 Anton, sans-serif; text-transform: uppercase; margin: 44px 0 8px; }
+  .c3 h2 span { color: var(--blue); }
+  .c3 .sub { color: var(--ink-2); margin: 0 0 16px; max-width: 40rem; }
+  .c3 .dist { display: flex; gap: 4px; height: 56px; }
+  .c3 .dist span { display: block; }
+  .c3 .dist .e2 { background: var(--blue); } .c3 .dist .e1 { background: repeating-linear-gradient(135deg, var(--blue) 0 3px, #fff 3px 6px); }
+  .c3 .dist .ot { background: var(--black); }
+  .c3 .dist .l1 { background: repeating-linear-gradient(45deg, var(--orange) 0 3px, #fff 3px 6px); } .c3 .dist .l2, .c3 .dist .l3 { background: var(--orange); }
+  .c3 .dist-lab { display: flex; justify-content: space-between; margin-bottom: 8px; }
+  .c3 .dist-lab b { display: block; font: 400 2.4rem/1 Anton, sans-serif; }
+  .c3 .tt { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .c3 .tt th { font: 600 .8rem "Work Sans", sans-serif; text-align: left; border-bottom: 3px solid var(--black); padding: 6px 8px 6px 0; }
+  .c3 .tt td { padding: 9px 8px 9px 0; border-bottom: 1px solid #D9D9D9; }
+  .c3 .tt .r { font: 400 1.4rem/1 Anton, sans-serif; }
+  .c3 .tt .n { text-align: right; }
+  .c3 .bar { height: 12px; background: #EFEFEF; position: relative; min-width: 8rem; }
+  .c3 .bar i { position: absolute; inset: 0 auto 0 0; background: var(--black); }
+  .c3 .bar i.low { background: var(--orange); }
+  @media (max-width: 760px) { .c3 .halftone { width: 300px; height: 300px; right: -90px; } .c3 .halftone.o { width: 200px; height: 200px; right: 30px; top: 210px; } .c3 nav { gap: .7rem; font-size: .85rem; } .c3 .tt .hide { display: none; } }
+
+  .keytxt { font-size: .82rem; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .keytxt i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<nav class="jump" aria-label="Concepts"><strong>三个概念（往下滚或点）</strong><a href="#c1">1 · 夜间到站牌</a><a href="#c2">2 · 黄黑路牌 + 线路图</a><a href="#c3">3 · 双色印刷</a></nav>
+
+<!-- ═════════ Concept 1 ═════════ -->
+<div class="concept-label" id="c1">概念 1 · 夜间到站牌：深色底，LED 点阵数字，像车站的实时到站屏</div>
+<section class="c1">
+  <div class="wrap">
+    <div class="mast"><div class="brand"><b>AKL</b>Bus Reliability</div><nav><a class="on" href="#c1">The week</a><a href="#c1">Routes &amp; stops</a><a href="#c1">Map</a><a href="#c1">Method</a></nav></div>
+    <div class="hero">
+      <div>
+        <div class="kicker">One observed week · 20–27 November 2026</div>
+        <div class="led-big">59.1%</div>
+        <h1>of the bus arrivals I could confirm were on time</h1>
+        <p class="dek">I read Auckland’s public real-time feed every minute for a week and checked 1,052,604 confirmed bus arrivals against the timetable. The afternoon peak was the worst stretch.</p>
+      </div>
+      <div class="board" aria-label="Routes with enough evidence, by on-time share">
+        <div class="board-head"><span>ROUTE</span><span>FROM → TO</span><span style="text-align:right">ON TIME</span></div>
+        <div class="board-row"><span class="code">NX1</span><span class="to">Britomart<small>from Albany Station · 12,523 confirmed</small></span><span class="pct">80.6%</span></div>
+        <div class="board-row"><span class="code">27T</span><span class="to">Britomart<small>from Three Kings · 534 confirmed</small></span><span class="pct">65.0%</span></div>
+        <div class="board-row"><span class="code">997</span><span class="to">Omaha<small>from Warkworth · 174 confirmed</small></span><span class="pct">62.6%</span></div>
+        <div class="board-row"><span class="code">NX2</span><span class="to">Auckland Universities<small>from Albany Station · 11,258</small></span><span class="pct">60.0%</span></div>
+        <div class="board-row"><span class="code">WX1</span><span class="to">City Centre<small>from Northwest · 8,292 confirmed</small></span><span class="pct">57.8%</span></div>
+        <div class="board-row"><span class="code">CTY</span><span class="to">City loop<small>ran ahead of the timetable · 10,390</small></span><span class="pct low">20.4%</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>Buses ran early nearly three times as often as late</h2>
+      <p class="sub">Confirmed bus arrivals by difference from the timetable. On time = 1 min early to 5 min late.</p>
+      <div class="dist-lab"><div><b style="color:var(--early)">31.4%</b>early</div><div><b>59.1%</b>on time</div><div style="text-align:right"><b style="color:var(--late)">9.5%</b>late</div></div>
+      <div class="dist"><span style="flex:7.11;background:#2F6FD0"></span><span style="flex:24.25;background:var(--early)"></span><span style="flex:59.14;background:var(--ontime)"></span><span style="flex:8.49;background:var(--late)"></span><span style="flex:.79;background:#E2483B"></span><span style="flex:.21;background:#B52F25"></span></div>
+    </div>
+    <div class="sec">
+      <h2>The afternoon peak was the least punctual</h2>
+      <p class="sub">Share of confirmed arrivals on time, NZ time.</p>
+      <div class="periods">
+        <div class="period"><small>AM peak · 6–9 am</small><b>58.7%</b></div>
+        <div class="period"><small>Interpeak · 9 am–3 pm</small><b>62.0%</b></div>
+        <div class="period worst"><small>PM peak · 3–7 pm</small><b>53.5%</b></div>
+        <div class="period"><small>Evening · 7 pm–6 am</small><b>62.2%</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Concept 2 ═════════ -->
+<div class="concept-label" id="c2">概念 2 · 黄黑路牌 + 线路图：亮黄色块、粗黑字，整页是一条公交线，每节是一站</div>
+<section class="c2">
+  <div class="mast"><div class="wrap"><div class="brand"><i></i>Auckland Bus Reliability</div><nav><a class="on" href="#c2">The week</a><a href="#c2">Routes &amp; stops</a><a href="#c2">Map</a><a href="#c2">Method</a></nav></div></div>
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>How often did Auckland’s buses keep to the timetable?</h1>
+      <p class="dek">One week, 20–27 November 2026. 1,052,604 bus arrivals I could confirm from the public real-time feed — about a third of all scheduled stop visits.</p>
+    </div>
+    <div class="bignum"><b>59.1%</b><span>on time</span></div>
+  </div></div>
+  <div class="wrap">
+    <div class="route">
+      <div class="stop">
+        <div class="no">Stop 1</div>
+        <h2>Buses ran early nearly three times as often as late</h2>
+        <p class="sub">Confirmed bus arrivals by difference from the timetable. On time = 1 min early to 5 min late.</p>
+        <div class="dist-lab"><div><b style="color:var(--early)">31.4%</b>early</div><div><b>59.1%</b>on time</div><div style="text-align:right"><b style="color:var(--late)">9.5%</b>late</div></div>
+        <div class="dist"><span style="flex:7.11;background:#1757ac"></span><span style="flex:24.25;background:#7fb2ee"></span><span style="flex:59.14;background:#dedede"></span><span style="flex:8.49;background:#ee8274"></span><span style="flex:.79;background:#d23a33"></span><span style="flex:.21;background:#8f1a17"></span></div>
+      </div>
+      <div class="stop">
+        <div class="no">Stop 2</div>
+        <h2>Eight bus routes had enough evidence to compare</h2>
+        <p class="sub">At least 100 confirmed arrivals and half of scheduled stop visits confirmed.</p>
+        <table class="rank">
+          <tr><td><span class="bullet">NX1</span></td><td>Albany Station → Britomart<br><small>12,523 confirmed · 64% coverage</small></td><td class="p">80.6%</td></tr>
+          <tr><td><span class="bullet">27T</span></td><td>Three Kings → Britomart<br><small>534 confirmed · 52% coverage</small></td><td class="p">65.0%</td></tr>
+          <tr><td><span class="bullet">997</span></td><td>Warkworth → Omaha<br><small>174 confirmed · 65% coverage</small></td><td class="p">62.6%</td></tr>
+          <tr><td><span class="bullet">NX2</span></td><td>Albany Station → Auckland Universities<br><small>11,258 confirmed · 57% coverage</small></td><td class="p">60.0%</td></tr>
+          <tr><td><span class="bullet">CTY</span></td><td>City loop via Queen St &amp; K Rd<br><small>10,390 confirmed · ran ahead of the timetable</small></td><td class="p low">20.4%</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Concept 3 ═════════ -->
+<div class="concept-label" id="c3">概念 3 · 双色印刷：白底，蓝 + 荧光橙两种油墨叠印，网点纹理，大号窄体字</div>
+<section class="c3">
+  <div class="mast"><div class="wrap"><div class="brand">AKL <span>BUS</span> RELIABILITY</div><nav><a class="on" href="#c3">The week</a><a href="#c3">Routes &amp; stops</a><a href="#c3">Map</a><a href="#c3">Method</a></nav></div></div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="halftone" aria-hidden="true"></div><div class="halftone o" aria-hidden="true"></div>
+      <p class="stack">One week<br><span class="b">10,080 minutes</span><br><span class="o">1,052,604</span><br>bus arrivals</p>
+      <p class="lede"><b>59.1% were on time.</b> I read Auckland’s public real-time feed every minute from 20 to 27 November 2026 and checked every bus arrival I could confirm against the timetable.</p>
+    </div>
+    <h2>Early <span>×3</span> late</h2>
+    <p class="sub">Buses ran early nearly three times as often as they ran late. Blue ink = early, black = on time, orange = late.</p>
+    <div class="dist-lab"><div><b style="color:var(--blue)">31.4%</b>early</div><div><b>59.1%</b>on time</div><div style="text-align:right"><b style="color:var(--orange)">9.5%</b>late</div></div>
+    <div class="dist"><span class="e2" style="flex:7.11"></span><span class="e1" style="flex:24.25"></span><span class="ot" style="flex:59.14"></span><span class="l1" style="flex:8.49"></span><span class="l2" style="flex:.79"></span><span class="l3" style="flex:.21"></span></div>
+    <h2>The timetable, <span>tested</span></h2>
+    <p class="sub">Every bus route with at least 100 confirmed arrivals and half its stop visits confirmed.</p>
+    <table class="tt">
+      <thead><tr><th>Route</th><th>From → to</th><th class="hide">On time</th><th class="n">%</th><th class="n hide">Confirmed</th></tr></thead>
+      <tbody>
+        <tr><td class="r">NX1</td><td>Albany Station → Britomart</td><td class="hide"><div class="bar"><i style="width:80.6%"></i></div></td><td class="n">80.6</td><td class="n hide">12,523</td></tr>
+        <tr><td class="r">27T</td><td>Three Kings → Britomart</td><td class="hide"><div class="bar"><i style="width:65%"></i></div></td><td class="n">65.0</td><td class="n hide">534</td></tr>
+        <tr><td class="r">997</td><td>Warkworth → Omaha</td><td class="hide"><div class="bar"><i style="width:62.6%"></i></div></td><td class="n">62.6</td><td class="n hide">174</td></tr>
+        <tr><td class="r">NX2</td><td>Albany Station → Auckland Universities</td><td class="hide"><div class="bar"><i style="width:60%"></i></div></td><td class="n">60.0</td><td class="n hide">11,258</td></tr>
+        <tr><td class="r">CTY</td><td>City loop via Queen St &amp; K Rd</td><td class="hide"><div class="bar"><i class="low" style="width:20.4%"></i></div></td><td class="n">20.4</td><td class="n hide">10,390</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M3 wireframe — route</title><link rel="stylesheet" href="m3-wireframe.css">
+</head>
+<body>
+  <header><div class="inner"><div class="brand">Auckland Bus Reliability <span class="tag">INDEPENDENT STUDY</span></div>
+    <nav aria-label="Primary"><a href="#">Overview</a><a href="#">Routes</a><a href="#">Stops</a><a href="#">Map</a><a href="#">How it works</a></nav></div></header>
+  <main>
+    <div class="eyebrow">Route details · illustrative route 101</div>
+    <h1>Route 101: where can we see reliable evidence?</h1>
+    <p class="lead">Compare observed arrivals by time of day, then follow stops in travel order. Every figure shows the number of confirmed arrivals and coverage.</p>
+    <section class="panel"><div class="toolbar"><label for="direction">Direction</label><select id="direction"><option>toward Auckland University</option><option>toward Pt Chevalier</option></select>
+      <label for="metric">Compare</label><select id="metric"><option>Median delay</option><option>90th percentile delay</option><option>Headway</option><option>Coverage</option></select></div>
+      <div class="metrics"><div class="card"><small>AM peak</small><strong>Chart</strong><small>Delay · coverage · sample</small></div>
+        <div class="card"><small>Interpeak</small><strong>Chart</strong><small>Delay · coverage · sample</small></div>
+        <div class="card"><small>PM peak</small><strong>Chart</strong><small>Delay · coverage · sample</small></div>
+        <div class="card"><small>Evening/night</small><strong>—</strong><small>Not enough observed data</small></div></div>
+      <p class="muted"><strong>Wireframe layout only.</strong> Production values will come only from the fixed gold file for this route.</p>
+    </section>
+    <div class="split">
+      <section class="panel"><h2>Time-of-day comparison</h2><div class="placeholder">Four-period chart: median delay, P90, headway and coverage<br>each bar labelled with value and sample count</div></section>
+      <section class="panel"><h2>Route map</h2><div class="placeholder">Load map only when opened<br>visible © OpenStreetMap contributors attribution<br>list works if tiles fail</div></section>
+    </div>
+    <section class="panel"><h2>Stops in travel order</h2><div class="table-wrap"><table>
+      <thead><tr><th>Stop</th><th>AM observed / eligible</th><th>Coverage</th><th>Median delay</th><th>P90</th><th>Headway</th></tr></thead>
+      <tbody><tr><td>1 · Moa Road</td><td>26 / 45</td><td>57.8%</td><td>−0:08</td><td>+1:39</td><td>12:43</td></tr>
+        <tr><td>2 · Next stop</td><td>1 / 12</td><td>8.3%</td><td colspan="3">Not enough observed data</td></tr>
+        <tr><td>3 · Another stop</td><td>—</td><td>—</td><td colspan="3">Values loaded from route file</td></tr></tbody>
+    </table></div></section>
+    <div class="note">Stop figures describe only the confirmed subset. A stop disappearing from predictions alone does not establish an actual arrival time.</div>
+  </main>
+  <footer><div class="inner">Contains data sourced from Auckland Transport, licensed under CC BY 4.0. Calculations are independent adaptations.<br>Independent project, not affiliated with Auckland Transport.</div></footer>
+</body></html>

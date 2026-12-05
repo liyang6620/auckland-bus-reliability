@@ -1,0 +1,6 @@
+# Copy to an ignored terraform.tfvars. Never commit real addresses or workspace details.
+owner_notification_email = "REPLACE_IN_IGNORED_FILE"
+databricks_host          = "REPLACE_IN_IGNORED_FILE"
+
+# This must stay false through plan review, cost-tag activation, and guardrail rehearsal.
+enable_production_schedules = false

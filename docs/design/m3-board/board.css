@@ -1,0 +1,190 @@
+/* PM reference: "Night departure board" skin for the M3 site (design v2, 2026-12-04). Loaded after style.css.
+   Codex ports these tokens and rules into site/style.css and vendors the fonts (Doto, Barlow, Barlow Condensed — all OFL).
+   Background = owner-chosen level 2 "灯牌": warm black, page-wide unlit-LED dot matrix, amber masthead band, amber header strips. */
+:root {
+  --bg: #100E0A;            /* page: warm black, never pure black */
+  --panel: #18150F;         /* boards, figures */
+  --panel-2: #14110C;       /* footer, map surface */
+  --sign: #070604;          /* LED sign plate, inputs */
+  --line: #2A251B;          /* rules inside boards */
+  --plate-edge: #2E2516;    /* border of route-number plates */
+  --strip: #34280D;         /* amber header strip on every board (th) */
+  --strip-line: #4A3A14;
+  --text: #F1ECE3;          /* 16.4:1 on bg, 15.5:1 on panel */
+  --text-2: #A9A091;        /* 7.5:1 on bg, 7.0:1 on panel, 5.6:1 on strip */
+  --text-3: #8C8374;        /* axis ticks only (4.9:1 on panel) */
+  --led: #FFB000;           /* amber LED: route numbers, headline figures, active state, masthead band */
+  --led-ink: #1A1206;       /* text on amber (10.1:1) */
+  --led-ink-2: #3D2A00;     /* nav text on amber (7.5:1) */
+  --led-glow: rgba(255, 176, 0, 0.45);
+  --led-off: rgba(255, 176, 0, 0.12);   /* unlit LED dots on sign plates */
+  --page-dots: rgba(255, 176, 0, 0.07); /* unlit LED dots across the whole page */
+  /* Diverging delay scale for dark surfaces: further from on time = brighter. Validated on #18150F. */
+  --early-2: #8CC0FF; --early-1: #3A78D0; --ontime: #4A5562;
+  --late-1: #C2382E;  --late-2: #FF6B5E;  --late-3: #FFC0B7;
+  /* Three-class marks (dots, map). Validated all-pairs on #18150F. Hollow = too few seen. */
+  --dot-early: #4C9AFF; --dot-ontime: #7C8895; --dot-late: #FF6B5E; --dot-none: #A9A091;
+  --band: rgba(255, 255, 255, 0.06);
+  /* compatibility with the existing stylesheet */
+  --serif: var(--head-font); --sans: var(--body-font);
+  --paper: var(--bg); --ink: var(--text); --ink-2: var(--text-2); --ink-3: var(--text-3); --rule: var(--line); --link: var(--text);
+  --led-font: Doto, "Courier New", monospace;
+  --head-font: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body-font: Barlow, system-ui, "Segoe UI", sans-serif;
+  color: var(--text);
+  font: 17px/1.6 var(--body-font);
+  color-scheme: dark;
+}
+/* The page itself is an unlit LED board */
+html, body {
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--page-dots) 1px, transparent 1.6px);
+  background-size: 6px 6px;
+}
+a { color: var(--text); text-decoration-color: var(--led); text-decoration-thickness: 1px; }
+a:hover { color: var(--led); }
+:focus-visible { outline: 2px solid var(--led); outline-offset: 3px; }
+
+/* ── LED primitives ───────────────────────────────────────────── */
+.led, .route-no, td.route a, .mode-table td:first-child a, .stop-grid .route-label a:first-child, .led-hero {
+  font-family: var(--led-font); font-weight: 900; color: var(--led); text-shadow: 0 0 6px var(--led-glow); letter-spacing: 0.04em;
+}
+/* Route numbers sit on a small black sign plate with unlit LED dots, like the front of a bus */
+.route-no, td.route a, .mode-table td:first-child a, .stop-grid .route-label a:first-child {
+  display: inline-block; background-color: var(--sign);
+  background-image: radial-gradient(var(--led-off) 0.9px, transparent 1.3px); background-size: 4px 4px;
+  border: 1px solid var(--plate-edge); border-radius: 4px; text-decoration: none; line-height: 1;
+}
+td.route a, .mode-table td:first-child a, .stop-grid .route-label a:first-child { font-size: 1.05rem; padding: 0.35rem 0.5rem; min-width: 3.6rem; text-align: center; }
+td.route a:hover, .mode-table td:first-child a:hover, .stop-grid .route-label a:first-child:hover { border-color: var(--led); color: var(--led); }
+.route-no { font-size: 3.6rem; padding: 0.14em 0.3em; display: inline-flex; align-items: center; gap: 0.35em; max-width: 100%; }
+/* Destination on the sign, like the front of a bus. Uppercase, smaller LED rows, wraps to two lines at most */
+.route-no .sign-dest { font-size: 0.36em; line-height: 1.15; text-transform: uppercase; letter-spacing: 0.06em; max-width: 16em; color: var(--led); }
+.route-no .sign-dest:empty { display: none; }
+.route-head .route-ends { margin-top: 0.7rem; display: block; }
+/* Doto draws "." as a small plus. LED signs use one dot: every LED figure wraps its decimal point in .dp,
+   drawn as a single dot the same size as the dots that make the digits */
+.dp { display: inline-block; width: 0.1em; height: 0.1em; margin: 0 0.1em; background: currentColor; color: inherit; font-size: inherit; overflow: hidden; text-indent: 1em; vertical-align: baseline; box-shadow: 0 0 6px var(--led-glow); }
+
+/* ── Masthead: a full-width amber band; footer: amber top rule ── */
+.masthead { background: var(--led); border-bottom: 0; }
+.wordmark { font: 700 1.25rem/1 var(--head-font); color: var(--led-ink); letter-spacing: 0.01em; }
+.wordmark::before { content: "AKL"; font-family: var(--led-font); font-weight: 900; color: var(--led-ink); margin-right: 0.5rem; }
+.wordmark span { color: #4A3500; font-family: var(--body-font); }
+.masthead nav { font: 500 1.02rem var(--head-font); }
+.masthead nav a { color: var(--led-ink-2); }
+.masthead nav a:hover { color: #000; border-bottom-color: rgba(0, 0, 0, 0.25); }
+.masthead nav a[aria-current="page"] { color: #000; border-bottom: 3px solid var(--led-ink); }
+.masthead :focus-visible { outline-color: var(--led-ink); }
+footer.colophon { background: var(--panel-2); border-top: 4px solid var(--led); color: var(--text-2); }
+
+/* ── Type ────────────────────────────────────────────────────── */
+h1, h2, .route-ends { font-family: var(--head-font); font-weight: 600; letter-spacing: 0; color: var(--text); }
+h1 { font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.12; max-width: 24ch; }
+h2 { font-size: 1.75rem; line-height: 1.15; }
+.dateline { color: var(--text-2); font: 500 1rem var(--head-font); letter-spacing: 0.03em; }
+.dek { color: var(--text-2); }
+.led-hero { display: block; font-size: clamp(5rem, 12vw, 9.5rem); line-height: 0.95; margin: 0.4rem 0 0.5rem; text-shadow: 0 0 18px var(--led-glow); }
+
+/* ── Boards: figures, tables and asides are lit panels ──────── */
+main figure { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.3rem 1.4rem 1.1rem; }
+.fig-title { font: 600 1.15rem var(--head-font); letter-spacing: 0.01em; }
+.fig-sub, figcaption.source, .key { color: var(--text-2); }
+th { color: var(--led); font: 600 0.8rem var(--head-font); letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid var(--strip-line); background: var(--strip); padding: 0.6rem 0.7rem; }
+td { border-bottom: 1px solid var(--line); padding: 0.6rem 0.7rem; }
+.reference td, .reference td.route { color: var(--text-2); }
+.reference td.route a { color: #B98A2E; text-shadow: none; }
+details.table-view summary { color: var(--text); text-decoration: underline; text-decoration-color: var(--led); }
+@media (min-width: 761px) { .head { align-items: start; } .head-aside { margin-top: 2.6rem; } }
+.head-aside { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1.1rem 1.2rem; }
+.toc { border-top-color: var(--line); }
+.byline { border-top-color: var(--line); }
+.notes { border-top-color: var(--line); }
+.tip { background: var(--sign); border: 1px solid var(--led); color: var(--text); }
+
+/* Headline figures in LED digits */
+.dist-groups b, .period-rows .value, .rank-table td:nth-child(3) { font-family: var(--led-font); font-weight: 900; }
+.dist-groups b { font-size: 2rem; }
+.dist-groups div { border-left-color: var(--line); }
+.dist-groups div:last-child { border-right-color: var(--line) !important; }
+.dist-groups div:first-child b { color: var(--dot-early); }
+.dist-groups div:last-child b { color: var(--dot-late); }
+.period-rows .value { font-size: 1.25rem; color: var(--led); }
+.period-rows .worst.value { color: var(--dot-late); }
+.rank-table td:nth-child(3) { font-size: 1.2rem; color: var(--text); }
+.strip::before, .period-rows .stripline { background: var(--line); }
+.strip i, .rank-table .strip i, .period-rows .stripline i { background: var(--led); border-color: var(--panel); box-shadow: 0 0 6px var(--led-glow); }
+.period-rows .stripline.worst i { background: var(--dot-late); box-shadow: none; }
+.hbars .fill { background: var(--led); box-shadow: 0 0 8px var(--led-glow); }
+
+/* Inputs */
+.lookup input, select { background: var(--sign); color: var(--text); border: 1px solid #3A3020; border-radius: 4px; }
+select { padding: 0.2rem 0.4rem; font: 600 1rem var(--head-font); }
+.lookup input::placeholder { color: var(--text-3); }
+.lookup input:focus, select:focus { border-color: var(--led); outline: none; box-shadow: 0 0 0 3px rgba(255, 176, 0, 0.2); }
+.suggestions { background: var(--panel); border-color: var(--line); }
+.suggestions a { color: var(--text); text-decoration: none; }
+.suggestions a:hover, .suggestions a:focus { background: #241F15; }
+.tabs { border-bottom-color: var(--line); }
+.tabs button { color: var(--text-2); font-family: var(--head-font); font-size: 1.05rem; }
+.tabs button[aria-pressed="true"] { color: var(--text); border-bottom-color: var(--led); }
+
+/* ── Route line diagram: the route is a lit amber line ──────── */
+.ld .stop::before { background: var(--led); box-shadow: 0 0 6px var(--led-glow); }
+.ld .stop::after { background: var(--bg); border-color: var(--led); }
+.ld .stop.first::after, .ld .stop.last::after { background: var(--led); }
+.ld .stop a { color: var(--text); text-decoration-color: #4A4130; }
+.ld .stop a:hover { text-decoration-color: var(--led); }
+.ld .cell .point, .stop-grid .cell .point { border-color: var(--panel); }
+.ld .cell .edge { color: var(--text); }
+.ld .ticks, .ld .stop, .ld .cell, .stop-grid .route-label, .stop-grid .cell, .stop-grid .colhead { border-bottom-color: var(--line); }
+
+/* ── Method: pipeline as a route line ───────────────────────── */
+.flow-line { list-style: none; margin: 1.2rem 0 2rem; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
+.flow-line::before { content: ""; position: absolute; left: 6px; right: 6px; top: 6px; height: 3px; background: var(--led); box-shadow: 0 0 6px var(--led-glow); }
+.flow-line li { position: relative; padding: 1.5rem 0.6rem 0 0; font: 600 1rem/1.25 var(--head-font); color: var(--text); }
+.flow-line li::before { content: ""; position: absolute; left: 0; top: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 3px solid var(--led); }
+.flow-line li:first-child::before, .flow-line li:last-child::before { background: var(--led); }
+@media (max-width: 760px) {
+  .flow-line { grid-template-columns: 1fr; row-gap: 0.9rem; }
+  .flow-line::before { left: 6px; right: auto; top: 6px; bottom: 6px; width: 3px; height: auto; }
+  .flow-line li { padding: 0 0 0 1.8rem; }
+}
+
+/* ── Map: dark basemap from the same OSM tiles ──────────────── */
+.map-frame { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; }
+.map-frame .leaflet-tile-pane { filter: grayscale(1) invert(1) brightness(0.72) contrast(0.95) !important; }
+.leaflet-container { background: var(--panel-2); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--panel); color: var(--text); }
+.leaflet-control-attribution { background: var(--panel-2) !important; color: var(--text-2); }
+.leaflet-control-attribution a { color: var(--text); }
+.map-frame .leaflet-bar { border: 1px solid var(--line); box-shadow: none; }
+.map-frame .leaflet-bar a, .map-frame .leaflet-bar a:hover { background: var(--panel); color: var(--text); border-bottom-color: var(--line); }
+.map-frame .leaflet-bar a:hover { color: var(--led); }
+.map-legend .hollow { display: inline-block; width: 10px; height: 10px; background: transparent !important; border: 2px solid var(--dot-none); border-radius: 50%; vertical-align: -1px; margin-right: 0.35rem; }
+
+@media (max-width: 760px) {
+  /* Ranking becomes departure-board rows on phones: the on-time figure must never sit behind a horizontal scroll */
+  .rank-table { min-width: 0 !important; width: 100%; display: block; }
+  .rank-table thead { display: none; }
+  .rank-table tbody { display: block; }
+  .rank-table tr { display: grid; grid-template-columns: 4.3rem minmax(0, 1fr) auto; column-gap: 12px; row-gap: 6px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .rank-table td { border: 0; padding: 0; }
+  .rank-table td:nth-child(1) { grid-row: 1 / span 3; align-self: start; }
+  .rank-table td:nth-child(2) { grid-column: 2; grid-row: 1; font-size: 0.95rem; line-height: 1.3; }
+  .rank-table td:nth-child(3) { grid-column: 3; grid-row: 1; text-align: right; font-size: 1.4rem; }
+  .rank-table td:nth-child(4) { grid-column: 2 / 4; grid-row: 2; }
+  .rank-table td:nth-child(4) .strip { width: 100%; }
+  .rank-table td:nth-child(5), .rank-table td:nth-child(6) { grid-row: 3; font-size: 0.8rem; color: var(--text-2); }
+  .rank-table td:nth-child(5) { grid-column: 2; text-align: left; }
+  .rank-table td:nth-child(6) { grid-column: 3; text-align: right; }
+  /* Preview only: production renders these labels from data-label attributes */
+  .rank-table td:nth-child(5)::before { content: "Confirmed "; }
+  .rank-table td:nth-child(6)::before { content: "Coverage "; }
+  .rank-table .strip::before { top: 6px; }
+  .route-no { font-size: 2.6rem; display: flex; width: 100%; box-sizing: border-box; }
+  .route-no .sign-dest { font-size: 0.42em; }
+  .led-hero { font-size: clamp(4.2rem, 22vw, 6rem); }
+  .dist-groups b { font-size: 1.35rem; }
+  .head-aside { margin-top: 1.4rem; }
+}

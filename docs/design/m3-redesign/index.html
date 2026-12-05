@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auckland Bus Reliability — one observed week</title>
+<link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="page">
+    <a class="wordmark" href="index.html">Auckland Bus Reliability<span>one observed week</span></a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">The week</a>
+      <a href="route.html">Routes &amp; stops</a>
+      <a href="#">Map</a>
+      <a href="#">Method</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <div class="head">
+    <div class="head-main">
+      <p class="dateline">Auckland · 20–27 November 2026</p>
+      <h1>Six in ten confirmed bus arrivals were on time. Running early was three times as common as running late.</h1>
+      <p class="dek">For one week I recorded Auckland Transport’s public real-time feed every minute and compared each bus arrival I could confirm with the timetable. Only about a third of scheduled stop visits could be confirmed, so these figures describe the arrivals I saw, not every bus.</p>
+      <p class="byline">Independent project, not affiliated with Auckland Transport · Data: Auckland Transport, CC BY 4.0 · <a href="#">How this was measured</a></p>
+    </div>
+    <aside class="head-aside">
+      <form class="lookup" role="search" onsubmit="return false">
+        <label for="q">Look up a route or stop</label>
+        <input id="q" type="search" placeholder="Route number or stop name" autocomplete="off">
+        <p>For example <a href="route.html">NX1</a>, <a href="#">70</a> or <a href="#">Britomart</a>.</p>
+      </form>
+      <nav class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#s-dist">Where the confirmed arrivals landed</a></li>
+          <li><a href="#s-periods">Time of day</a></li>
+          <li><a href="#s-seen">What I could and couldn’t see</a></li>
+          <li><a href="#s-routes">Routes compared</a></li>
+        </ol>
+      </nav>
+    </aside>
+  </div>
+
+  <h2 id="s-dist">Where the confirmed arrivals landed</h2>
+  <figure id="fig-dist">
+    <p class="fig-title">Confirmed bus arrivals by difference from the timetable</p>
+    <p class="fig-sub"><span class="num" data-k="observed"></span> arrivals, 20–27 November 2026. On time means 1 minute early to 5 minutes late.<sup class="fn"><a href="#n1">1</a></sup></p>
+    <div class="dist-groups" aria-hidden="true"></div>
+    <div class="dist-bar" role="img"></div>
+    <div class="dist-axis"><span>← earlier than timetabled</span><span>later →</span></div>
+    <div class="key"></div>
+    <details class="table-view"><summary>Show as a table</summary><div class="table-scroll"><table class="dist-table"></table></div></details>
+  </figure>
+  <div class="prose">
+    <p>Nearly a third of confirmed arrivals were more than a minute ahead of the timetable; fewer than one in ten were more than five minutes behind. Some early arrivals at the final stop are buses finishing ahead of a padded schedule rather than running early in service.<sup class="fn"><a href="#n2">2</a></sup></p>
+  </div>
+
+  <h2 id="s-periods">The afternoon peak was the least punctual</h2>
+  <figure id="fig-periods">
+    <p class="fig-title">Share of confirmed arrivals on time, by time of day (NZ time)</p>
+    <p class="fig-sub">All seven days combined. The scale starts at 40%.</p>
+    <div class="period-rows"></div>
+    <details class="table-view"><summary>Show as a table</summary><div class="table-scroll"><table class="period-table"></table></div></details>
+  </figure>
+  <div class="prose">
+    <p class="period-text"></p>
+  </div>
+
+  <h2 id="s-seen">What I could and couldn’t see</h2>
+  <div class="prose">
+    <p>The collector received <span class="num" data-k="collected"></span> of the planned minute readings. The main gap was on 25 November, 4–7 pm.</p>
+    <p>Whether an arrival could be confirmed depended mostly on where the stop sits on the trip. Final stops were almost always confirmed; first stops almost never, because the feed rarely gives an arrival time there.<sup class="fn"><a href="#n3">3</a></sup></p>
+  </div>
+  <figure id="fig-coverage">
+    <p class="fig-title">Scheduled stop visits that were confirmed, by position on the trip</p>
+    <p class="fig-sub">Timetabled bus routes only.</p>
+    <div class="hbars"></div>
+  </figure>
+
+  <h2 id="s-routes">Routes with enough evidence to compare</h2>
+  <div class="prose">
+    <p>A route is listed only if it had at least 100 confirmed arrivals and at least half of its scheduled stop visits were confirmed. <span class="num" data-k="nbus"></span> bus routes met both. The list is complete, not a top ten.</p>
+  </div>
+  <figure id="fig-rank">
+    <div class="table-scroll">
+      <table class="rank-table">
+        <thead><tr><th>Route</th><th>From → to</th><th>On time</th><th></th><th class="n">Confirmed</th><th class="n">Coverage</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h3>For reference: trains</h3>
+    <div class="table-scroll">
+      <table class="rank-table reference"><tbody></tbody></table>
+    </div>
+    <figcaption class="source">Dot position: on-time share on a 0–100% scale. Ferries did not meet the evidence bar.</figcaption>
+  </figure>
+
+  <section class="notes" aria-label="Notes">
+    <strong>Notes</strong>
+    <ol>
+      <li id="n1">“On time” is this project’s definition (1 minute early to 5 minutes late, inclusive), not Auckland Transport’s.</li>
+      <li id="n2">Delay = confirmed arrival time minus the time in the archived timetable valid that week. Timetables often include recovery time before the final stop, so an early arrival there does not mean a bus left a stop early.</li>
+      <li id="n3">Coverage = confirmed arrivals ÷ scheduled stop visits in the archived timetable. 317 services that are not in that timetable are listed separately and left out of every figure on this page, as are trains and ferries.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="page">
+    <p>Contains data sourced from Auckland Transport, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Calculations and visualisations are independent adaptations.</p>
+    <p>Independent project, not affiliated with Auckland Transport. Map data © OpenStreetMap contributors.</p>
+  </div>
+</footer>
+<div class="tip" role="tooltip"></div>
+<script src="mock-data.js"></script>
+<script src="mock.js"></script>
+<script>renderHome();</script>
+</body>
+</html>
