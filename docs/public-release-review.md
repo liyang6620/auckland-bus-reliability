@@ -55,11 +55,12 @@ identifier was found. Current Terraform and deployment source still contain
 project-scoped role naming needed to explain the implementation; they contain
 no account ID, bucket name or credential. No history was rewritten.
 
-The root `.gitignore` now covers `.env*`, `*.tfvars`, `backend.hcl`,
-`*.tfstate`, `work/` and root `data/`. The former tracked `.env.example`
-was removed to meet the strict no-tracked-`.env*` rule. The intentional public
-files under `site/data/` remain tracked. The indexed tree has zero matching
-private paths. Vendor font OFL and Leaflet BSD 2-Clause license files remain.
+The root `.gitignore` covers `.env*`, `*.tfvars`, `backend.hcl`,
+`*.tfstate`, `work/` and root `data/`. The owner-approved `.env.example`
+exception contains an empty API key and generic local settings. The intentional
+public files under `site/data/` remain tracked. The indexed tree contains no
+private configuration or runtime data paths. Vendor font OFL and Leaflet BSD
+2-Clause license files remain.
 
 ## Portfolio content and CI
 

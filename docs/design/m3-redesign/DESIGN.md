@@ -27,7 +27,7 @@ python -m http.server 8766 --bind 127.0.0.1 --directory docs/design/m3-redesign
 - 每节上方的全大写字距小标题（ONE WEEK…、THE WEEK AT A GLANCE…）；
 - 四张等大数字卡片；
 - 橙色提示框；
-- “Go deeper / Explore →” 卡片；
+- 泛泛引导继续浏览的卡片；
 - 带图标方块的 logo；
 - 深色页眉、页脚和胶囊导航；
 - 7 个导航项。
@@ -51,7 +51,7 @@ python -m http.server 8766 --bind 127.0.0.1 --directory docs/design/m3-redesign
 - emoji 和装饰图标
 - logo 图标方块
 - 深色页眉和页脚带
-- 话术：“Explore / Discover / Dive into / Insights / Go deeper / at a glance / Key takeaways”，以及以箭头结尾的链接
+- 话术：泛泛的宣传式行动号召、笼统的洞察标签、没有具体信息的概括标题，以及以箭头结尾的链接
 - 图表里每个点都标数字（线路图单元格除外，那是表格化的图）
 - 双 y 轴；彩虹色；用颜色表示排名
 - 只靠 tooltip 才能读到的数值（每个图都要有表格视图）

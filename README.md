@@ -3,7 +3,7 @@
 A one-week, independently measured view of Auckland bus arrival punctuality,
 built as a small data engineering product.
 
-**[Explore the live report](https://d21ujit6e9qcqi.cloudfront.net/)**
+**Live report:** <https://d21ujit6e9qcqi.cloudfront.net/>
 
 ![The measurement-week website, showing its headline finding and search](docs/evidence/public-home-hero.png)
 
