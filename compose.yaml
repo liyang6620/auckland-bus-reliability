@@ -10,6 +10,8 @@ services:
       - /opt/spark/bin/spark-submit
       - --driver-memory
       - 1792m
+      - --repositories
+      - https://repo.maven.apache.org/maven2
       - --packages
       - io.delta:delta-spark_2.12:3.3.2
       - /workspace/scripts/local_events_available_now.py
@@ -37,6 +39,8 @@ services:
       - /opt/spark/bin/spark-submit
       - --driver-memory
       - 1792m
+      - --repositories
+      - https://repo.maven.apache.org/maven2
       - --packages
       - io.delta:delta-spark_2.12:3.3.2
       - /workspace/scripts/local_available_now.py
